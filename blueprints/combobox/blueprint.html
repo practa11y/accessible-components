@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combobox blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Combobox blueprint</h1>
+      <div class="combobox">
+        <label for="country">Country</label>
+        <input
+          id="country"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          aria-controls="country-listbox"
+          aria-activedescendant="country-option-gb"
+          aria-haspopup="listbox"
+          autocomplete="off"
+          value="United"
+        />
+        <ul id="country-listbox" role="listbox" aria-label="Country">
+          <li id="country-option-gb" role="option" aria-selected="true">United Kingdom</li>
+        </ul>
+        <div role="status" aria-live="polite">1 result available</div>
+      </div>
+    </main>
+  </body>
+</html>

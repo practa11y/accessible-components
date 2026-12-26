@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabs blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Tabs blueprint</h1>
+      <div role="tablist" aria-label="Documentation">
+        <button type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0">
+          Overview
+        </button>
+        <button type="button" role="tab" id="tab-keyboard" aria-selected="false" aria-controls="panel-keyboard" tabindex="-1">
+          Keyboard
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+        Tabs keep related content in one place.
+      </div>
+      <div role="tabpanel" id="panel-keyboard" aria-labelledby="tab-keyboard" tabindex="0" hidden>
+        Arrow keys move between tabs.
+      </div>
+    </main>
+  </body>
+</html>

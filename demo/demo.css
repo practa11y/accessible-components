@@ -1,0 +1,142 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: #0d1417;
+  background: #fcfaf8;
+}
+
+a {
+  color: #0d464f;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0d464f;
+  outline-offset: 3px;
+}
+
+.demo-header {
+  background: #0d464f;
+  color: #fcfaf8;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.demo-header a {
+  color: #fcfaf8;
+}
+
+.demo-header a:focus-visible,
+.demo-header button:focus-visible {
+  outline-color: #fcfaf8;
+}
+
+.demo-brand {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo-header h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.demo-header p {
+  margin: 0;
+  max-width: 46rem;
+}
+
+.demo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.demo-nav a,
+.demo-footer a,
+.demo-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 700;
+}
+
+.demo-section button,
+.demo-section input {
+  min-height: 44px;
+}
+
+#menu {
+  padding-bottom: 12rem;
+}
+
+.demo-main {
+  width: min(68rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.demo-main:focus {
+  outline: 3px solid #0d464f;
+  outline-offset: 4px;
+}
+
+.demo-section {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 2px solid #0d464f;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.demo-section h2 {
+  margin-top: 0;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.demo-footer {
+  background: #0d1417;
+  color: #fcfaf8;
+  padding: 1.5rem;
+}
+
+.demo-footer a {
+  color: #fcfaf8;
+}
+
+.demo-footer a:focus-visible {
+  outline-color: #fcfaf8;
+}
+
+.demo-footer p {
+  margin: 0.35rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

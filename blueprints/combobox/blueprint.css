@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: #0d1417;
+  background: #fcfaf8;
+}
+
+.combobox {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 28rem;
+  padding: 1.5rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+input,
+[role="option"] {
+  min-height: 44px;
+}
+
+input {
+  padding: 0.65rem 0.75rem;
+  border: 2px solid #0d464f;
+  font: inherit;
+}
+
+input:focus-visible,
+[role="option"]:focus-visible {
+  outline: 3px solid #0d464f;
+  outline-offset: 3px;
+}
+
+[role="listbox"] {
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 2px solid #0d464f;
+}
+
+[role="option"] {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+}
+
+[role="option"][aria-selected="true"] {
+  background: #0d464f;
+  color: #fcfaf8;
+}

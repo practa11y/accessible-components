@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accordion blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Disclosure and accordion blueprint</h1>
+
+      <button type="button" aria-expanded="false" aria-controls="disclosure-panel">
+        What is a disclosure?
+      </button>
+      <div id="disclosure-panel" hidden>
+        A disclosure is a single button that shows or hides related content.
+      </div>
+
+      <h2>Accordion</h2>
+      <div class="accordion">
+        <h3>
+          <button type="button" id="acc-1" aria-expanded="true" aria-controls="acc-panel-1">
+            Keyboard support
+          </button>
+        </h3>
+        <div id="acc-panel-1" role="region" aria-labelledby="acc-1">
+          Enter or Space toggles a section. Arrow keys move between headers.
+        </div>
+        <h3>
+          <button type="button" id="acc-2" aria-expanded="false" aria-controls="acc-panel-2">
+            Expand modes
+          </button>
+        </h3>
+        <div id="acc-panel-2" role="region" aria-labelledby="acc-2" hidden>
+          Single mode keeps one panel open.
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
