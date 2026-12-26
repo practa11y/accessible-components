@@ -80,12 +80,49 @@ textarea:focus-visible {
 }
 
 .demo-section button,
-.demo-section input {
+.demo-section input,
+.demo-section select,
+.demo-section textarea {
   min-height: 44px;
 }
 
-#menu {
+.demo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-badges li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.2rem 0.65rem;
+  border: 2px solid #0d464f;
+  border-radius: 999px;
+  background: #e7f1f2;
+  color: #0d1417;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.demo-keyboard {
+  margin-top: 0;
+}
+
+.demo-section form {
+  max-width: 36rem;
+}
+
+#menu,
+#popover {
   padding-bottom: 12rem;
+}
+
+#tooltip {
+  padding-bottom: 5rem;
 }
 
 .demo-main {

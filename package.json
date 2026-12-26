@@ -1,6 +1,6 @@
 {
   "name": "@practa11y/accessible-components",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "Production-ready, WCAG 2.2 AA/AAA tested accessible UI components and patterns by Practa11y.",
   "keywords": [
     "a11y",
@@ -12,7 +12,7 @@
     "wcag",
     "wcag-2-2"
   ],
-  "homepage": "https://github.com/practa11y/accessible-components#readme",
+  "homepage": "https://components.practa11y.com",
   "bugs": {
     "url": "https://github.com/practa11y/accessible-components/issues"
   },
@@ -55,7 +55,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:all": "npm run typecheck && npm run build && npm run test && npm run test:e2e"
+    "test:all": "npm run typecheck && npm run build && npm run build:demo && npm run test && npm run test:e2e"
   },
   "peerDependencies": {
     "react": ">=18",

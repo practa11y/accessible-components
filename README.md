@@ -4,7 +4,7 @@ Production-ready, WCAG 2.2 AA/AAA tested accessible UI components and patterns b
 
 This library ships:
 
-- Headless React hooks (`useCombobox`, `useDialog`, `useDisclosure`, `useAccordion`, `useMenuButton`, `useTabs`)
+- Headless React hooks (`useCombobox`, `useDialog`, `useDisclosure`, `useAccordion`, `useMenuButton`, `useTabs`, `useTooltip`, `usePopover`, `useToast`, `useDataTable`, and form helpers)
 - Optional styled React components
 - Framework-agnostic HTML/CSS blueprints
 - A Vite showcase used by Playwright and axe-core
@@ -18,7 +18,7 @@ npm install @practa11y/accessible-components
 Peer dependencies: React 18 or later.
 
 ```tsx
-import { Combobox, Dialog, Accordion, MenuButton, Tabs } from "@practa11y/accessible-components";
+import { Combobox, Dialog, Accordion, MenuButton, Tabs, Tooltip, Popover, ToastRegion } from "@practa11y/accessible-components";
 import "@practa11y/accessible-components/styles.css";
 ```
 
@@ -33,6 +33,11 @@ Each guide has the same four sections: anatomy and ARIA blueprint, React impleme
 | Disclosure / Accordion | [docs/components/accordion.md](./docs/components/accordion.md) | `useDisclosure`, `useAccordion` |
 | Menu button | [docs/components/menu-button.md](./docs/components/menu-button.md) | `useMenuButton` |
 | Tabs | [docs/components/tabs.md](./docs/components/tabs.md) | `useTabs` |
+| Tooltip | [docs/components/tooltip.md](./docs/components/tooltip.md) | `useTooltip` |
+| Popover | [docs/components/popover.md](./docs/components/popover.md) | `usePopover` |
+| Toast / live announcements | [docs/components/toast.md](./docs/components/toast.md) | `useToast`, `useLiveAnnouncer` |
+| Sortable data table | [docs/components/data-table.md](./docs/components/data-table.md) | `useDataTable` |
+| Form patterns | [docs/components/forms.md](./docs/components/forms.md) | `useFormField`, `useErrorSummary`, `useRadioGroup`, `useCheckboxGroup` |
 
 HTML blueprints live in [`blueprints/`](./blueprints/).
 
@@ -47,6 +52,11 @@ Automated checks use axe-core WCAG 2.2 A, AA, and AAA tags. Keyboard behaviour i
 | Disclosure / Accordion | Enter, Space, arrows, Home, End | Heading + button, `aria-expanded`, `aria-controls` |
 | Menu button | Arrows, Home, End, typeahead, Escape | `aria-haspopup="menu"`, `role="menu"`, `role="menuitem"`, roving `tabindex` |
 | Tabs | Arrows, Home, End; Enter/Space in manual mode | `tablist` / `tab` / `tabpanel`, `aria-selected`, `aria-controls`, `aria-labelledby` |
+| Tooltip | Hover, focus, Escape; pointer can move onto the tooltip | `role="tooltip"`, `aria-describedby` |
+| Popover | Enter, Space, Escape, outside click, focus restoration | `aria-expanded`, `aria-controls`, optional `aria-haspopup="dialog"` |
+| Toast | Close button, pause on hover/focus | Pre-mounted `role="status"` and `role="alert"` live regions |
+| Data table | Sort buttons, scrollable region | `<table>`, `<caption>`, `aria-sort`, polite sort announcement |
+| Forms | Submit focuses the summary; links jump to fields | `label`, `fieldset`/`legend`, `aria-describedby`, `aria-invalid` |
 
 Shared requirements: visible focus indicators, 44×44 CSS pixel targets, and `prefers-reduced-motion` support.
 
@@ -61,15 +71,24 @@ npm ci
 npm run dev
 ```
 
+Build the static showcase for Cloudflare Pages (`components.practa11y.com`):
+
+```bash
+npm run build:demo
+```
+
+Publish the `demo-dist` directory. The showcase is a single static site with no server runtime.
+
 ## Scripts
 
 | Script | Purpose |
 | --- | --- |
 | `npm run typecheck` | Strict TypeScript checks |
 | `npm run build` | Emit ESM, CJS, types, and CSS |
+| `npm run build:demo` | Build the static showcase |
 | `npm test` | Vitest, Testing Library, and axe-core unit tests |
 | `npm run test:e2e` | Playwright and axe-core tests against the demo |
-| `npm run test:all` | Typecheck, build, unit tests, and end-to-end tests |
+| `npm run test:all` | Typecheck, library build, showcase build, unit tests, and end-to-end tests |
 
 ## Contributing
 
@@ -82,5 +101,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [Code of Conduct](./CODE_OF_CON
 ## Contact
 
 - Website: [https://practa11y.com](https://practa11y.com)
+- Showcase: [https://components.practa11y.com](https://components.practa11y.com)
 - Email: [info@practa11y.co.uk](mailto:info@practa11y.co.uk)
 - Checklist: [https://github.com/practa11y/wcag-2.2-checklist](https://github.com/practa11y/wcag-2.2-checklist)

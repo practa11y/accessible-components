@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: #0d1417;
+  background: #fcfaf8;
+}
+
+main {
+  padding: 1.5rem;
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #0d464f;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(24rem, calc(100vw - 2rem));
+}
+
+.toast {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 2px solid #0d464f;
+  background: #fff;
+}

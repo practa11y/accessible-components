@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sortable table blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Sortable table blueprint</h1>
+      <div class="scroll" tabindex="0" role="region" aria-label="Audit results, scrollable">
+        <table>
+          <caption>Audit results</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="ascending">
+                <button type="button">Name</button>
+              </th>
+              <th scope="col" aria-sort="none">
+                <button type="button">Score</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Homepage</td>
+              <td>98</td>
+            </tr>
+            <tr>
+              <td>Checkout</td>
+              <td>86</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="visually-hidden" role="status" aria-live="polite">Sorted by Name, ascending</div>
+    </main>
+  </body>
+</html>
