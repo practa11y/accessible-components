@@ -54,6 +54,8 @@ See the [WCAG 2.2 checklist](https://github.com/practa11y/wcag-2.2-checklist).
 
 ## Showcase
 
+Requires Node.js 22 or later.
+
 ```bash
 npm ci
 npm run dev

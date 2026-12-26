@@ -9,7 +9,7 @@ Please read and follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 ## Getting started
 
 1. Fork and clone the repository.
-2. Use Node.js 20 or later.
+2. Use Node.js 22 or later.
 3. Install dependencies and run the checks:
 
 ```bash
