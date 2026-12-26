@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dialog blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <div id="page">
+      <main>
+        <h1>Dialog blueprint</h1>
+        <button type="button" id="open-dialog">Open account dialog</button>
+      </main>
+    </div>
+    <div id="dialog-root" hidden>
+      <div class="backdrop" aria-hidden="true"></div>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialog-title"
+        aria-describedby="dialog-description"
+        tabindex="-1"
+      >
+        <h2 id="dialog-title">Account preferences</h2>
+        <button type="button" id="close-dialog" aria-label="Close dialog">×</button>
+        <p id="dialog-description">Update how Practa11y contacts you.</p>
+        <button type="button">Save preferences</button>
+      </div>
+    </div>
+  </body>
+</html>

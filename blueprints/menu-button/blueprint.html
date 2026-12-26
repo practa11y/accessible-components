@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu button blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Menu button blueprint</h1>
+      <button
+        type="button"
+        id="menu-button"
+        aria-haspopup="menu"
+        aria-expanded="true"
+        aria-controls="account-menu"
+      >
+        Account actions
+      </button>
+      <div id="account-menu" role="menu" aria-label="Account actions">
+        <div role="menuitem" tabindex="0">View profile</div>
+        <div role="menuitem" tabindex="-1">Settings</div>
+        <div role="menuitem" tabindex="-1">Sign out</div>
+      </div>
+    </main>
+  </body>
+</html>

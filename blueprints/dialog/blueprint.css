@@ -1,0 +1,44 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: #0d1417;
+  background: #fcfaf8;
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+}
+
+button:focus-visible,
+[role="dialog"]:focus-visible {
+  outline: 3px solid #0d464f;
+  outline-offset: 3px;
+}
+
+#dialog-root {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(13 20 23 / 64%);
+}
+
+[role="dialog"] {
+  position: relative;
+  width: min(36rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  background: #fcfaf8;
+  border: 2px solid #0d464f;
+}
+
+#close-dialog {
+  width: 44px;
+  height: 44px;
+}
