@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form patterns blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Form patterns blueprint</h1>
+      <div class="error-summary" role="alert" tabindex="-1" aria-labelledby="error-title">
+        <h2 id="error-title">There is a problem</h2>
+        <ul>
+          <li><a href="#email">Enter an email address</a></li>
+          <li><a href="#contact">Choose a contact method</a></li>
+        </ul>
+      </div>
+      <form>
+        <div class="field field--error">
+          <label for="email">Email address</label>
+          <div id="email-hint">We will only use this to send the review.</div>
+          <p id="email-error"><strong>Error:</strong> Enter an email address</p>
+          <input id="email" type="email" aria-describedby="email-hint email-error" aria-invalid="true" />
+        </div>
+        <fieldset aria-describedby="contact-error">
+          <legend>How should we contact you?</legend>
+          <p id="contact-error"><strong>Error:</strong> Choose a contact method</p>
+          <label class="choice"><input id="contact" type="radio" name="contact" /> Email</label>
+          <label class="choice"><input id="contact-1" type="radio" name="contact" /> Phone</label>
+        </fieldset>
+        <fieldset>
+          <legend>Topics</legend>
+          <label class="choice"><input id="topics" type="checkbox" name="topics" /> WCAG 2.2</label>
+          <label class="choice"><input id="topics-1" type="checkbox" name="topics" /> Forms</label>
+        </fieldset>
+        <button type="submit">Submit</button>
+      </form>
+    </main>
+  </body>
+</html>

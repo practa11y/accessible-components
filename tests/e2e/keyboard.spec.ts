@@ -90,4 +90,60 @@ test.describe("keyboard and focus flows", () => {
     await page.keyboard.press("Enter");
     await expect(page.getByRole("tab", { name: "Second" })).toHaveAttribute("aria-selected", "true");
   });
+
+  test("tooltip opens on focus and dismisses with Escape", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Save draft" });
+    await trigger.focus();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await expect(trigger).toHaveAttribute("aria-describedby");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
+  test("popover closes with Escape and restores the trigger", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Filters" });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog", { name: "Filter results" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("toast close button is keyboard operable", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Show saved toast" }).click();
+    const close = page.getByRole("button", { name: "Dismiss Draft saved" });
+    await expect(close).toBeVisible();
+    await close.focus();
+    await page.keyboard.press("Enter");
+    await expect(close).toHaveCount(0);
+  });
+
+  test("data table sorts from the keyboard and announces the change", async ({ page }) => {
+    await page.goto("/");
+    const score = page.getByRole("button", { name: "Score" });
+    await score.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("columnheader", { name: /Score/ })).toHaveAttribute(
+      "aria-sort",
+      "ascending",
+    );
+    await expect(page.getByRole("status").filter({ hasText: "Sorted by Score, ascending" })).toHaveCount(
+      1,
+    );
+  });
+
+  test("error summary links move focus to the matching field", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Submit review request" }).click();
+    const summary = page.getByRole("alert", { name: "There is a problem" });
+    await expect(summary).toBeFocused();
+    await page.getByRole("link", { name: "Enter an email address" }).click();
+    await expect(page.getByLabel("Email address")).toBeFocused();
+  });
 });
+

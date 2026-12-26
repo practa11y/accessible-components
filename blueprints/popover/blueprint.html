@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Popover blueprint</h1>
+      <button type="button" aria-expanded="true" aria-controls="filters" aria-haspopup="dialog">
+        Filters
+      </button>
+      <div id="filters" role="dialog" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filter results</h2>
+        <button type="button" aria-label="Close popover">×</button>
+        <p>Choose which audit statuses to include.</p>
+        <button type="button">Apply filters</button>
+      </div>
+    </main>
+  </body>
+</html>
