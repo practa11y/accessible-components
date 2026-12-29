@@ -38,7 +38,10 @@
 .p11y-choice__option,
 .p11y-field input,
 .p11y-field select,
-.p11y-field textarea {
+.p11y-field textarea,
+.p11y-slider__thumb,
+.p11y-switch__button,
+.p11y-toolbar__button {
   min-height: var(--p11y-target);
   min-width: var(--p11y-target);
 }
@@ -66,7 +69,10 @@
 .p11y-field input:focus-visible,
 .p11y-field select:focus-visible,
 .p11y-field textarea:focus-visible,
-.p11y-choice__input:focus-visible {
+.p11y-choice__input:focus-visible,
+.p11y-slider__thumb:focus-visible,
+.p11y-switch__button:focus-visible,
+.p11y-toolbar__button:focus-visible {
   outline: 3px solid var(--p11y-focus);
   outline-offset: 3px;
 }
@@ -608,6 +614,226 @@
   display: grid;
 }
 
+.p11y-slider {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 28rem;
+}
+
+.p11y-slider[data-orientation="vertical"] {
+  max-width: 8rem;
+}
+
+.p11y-slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.p11y-slider__label {
+  font-weight: 700;
+}
+
+.p11y-slider__value {
+  color: var(--p11y-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.p11y-slider__track {
+  position: relative;
+  height: 0.5rem;
+  margin-block: 1.25rem;
+  border: 2px solid var(--p11y-teal);
+  border-radius: 999px;
+  background: #d9e3e4;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.p11y-slider[data-orientation="vertical"] .p11y-slider__track {
+  width: 0.5rem;
+  height: 12rem;
+  margin-inline: 1.25rem;
+}
+
+.p11y-slider__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--p11y-teal);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.p11y-slider[data-orientation="vertical"] .p11y-slider__fill {
+  inset-block: auto 0;
+  inset-inline: 0;
+  width: 100%;
+}
+
+.p11y-slider__fill--range {
+  inset-inline-start: auto;
+}
+
+.p11y-slider[data-orientation="vertical"] .p11y-slider__fill--range {
+  inset-block: auto;
+}
+
+.p11y-slider__thumb {
+  position: absolute;
+  top: 50%;
+  width: var(--p11y-target);
+  height: var(--p11y-target);
+  padding: 0;
+  border: 3px solid var(--p11y-teal);
+  border-radius: 50%;
+  background: var(--p11y-off-white);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.p11y-slider[data-orientation="horizontal"][dir="rtl"] .p11y-slider__thumb,
+[dir="rtl"] .p11y-slider[data-orientation="horizontal"] .p11y-slider__thumb {
+  transform: translate(50%, -50%);
+}
+
+.p11y-slider[data-orientation="vertical"] .p11y-slider__thumb {
+  top: auto;
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.p11y-slider--disabled .p11y-slider__track,
+.p11y-slider--disabled .p11y-slider__thumb {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.p11y-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.p11y-switch__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.p11y-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 3.25rem;
+  height: 1.75rem;
+  padding: 0.15rem;
+  border: 2px solid var(--p11y-teal);
+  border-radius: 999px;
+  background: #d9e3e4;
+}
+
+.p11y-switch__thumb {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--p11y-charcoal);
+  border-radius: 50%;
+  background: var(--p11y-off-white);
+  margin-inline-start: 0;
+  transition: margin 120ms ease;
+}
+
+.p11y-switch__button[aria-checked="true"] .p11y-switch__track {
+  background: var(--p11y-teal);
+}
+
+.p11y-switch__button[aria-checked="true"] .p11y-switch__thumb {
+  margin-inline-start: auto;
+  background: var(--p11y-off-white);
+}
+
+.p11y-switch__state {
+  min-width: 1.75rem;
+  font-weight: 700;
+}
+
+.p11y-switch__label {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.p11y-switch--disabled .p11y-switch__button,
+.p11y-switch__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.p11y-toolbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 2px solid var(--p11y-teal);
+  border-radius: var(--p11y-radius);
+  background: var(--p11y-off-white);
+}
+
+.p11y-toolbar[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.p11y-toolbar__radiogroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.p11y-toolbar[data-orientation="vertical"] .p11y-toolbar__radiogroup {
+  flex-direction: column;
+}
+
+.p11y-toolbar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.85rem;
+  border: 2px solid var(--p11y-teal);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--p11y-charcoal);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.p11y-toolbar__button[aria-pressed="true"],
+.p11y-toolbar__button[aria-checked="true"] {
+  background: var(--p11y-teal);
+  color: var(--p11y-off-white);
+  box-shadow: inset 0 0 0 2px var(--p11y-off-white);
+}
+
+.p11y-toolbar__button:disabled,
+.p11y-toolbar__button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.p11y-toolbar .p11y-menu__button {
+  min-height: var(--p11y-target);
+}
+
 @media (max-width: 32rem) {
   .p11y-tooltip {
     display: flex;
@@ -653,8 +879,62 @@
   .p11y-combobox__listbox,
   .p11y-tooltip__popup,
   .p11y-popover__panel,
-  .p11y-toast {
+  .p11y-toast,
+  .p11y-switch__thumb,
+  .p11y-slider__thumb,
+  .p11y-slider__fill {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .p11y-slider__track,
+  .p11y-slider__thumb,
+  .p11y-switch__track,
+  .p11y-switch__thumb,
+  .p11y-toolbar,
+  .p11y-toolbar__button {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .p11y-slider__fill {
+    background: Highlight;
+  }
+
+  .p11y-slider__thumb {
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+
+  .p11y-slider__thumb:focus-visible,
+  .p11y-switch__button:focus-visible,
+  .p11y-toolbar__button:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .p11y-switch__thumb {
+    background: ButtonText;
+  }
+
+  .p11y-switch__button[aria-checked="true"] .p11y-switch__track {
+    background: Highlight;
+    border-color: ButtonText;
+  }
+
+  .p11y-switch__button[aria-checked="true"] .p11y-switch__thumb {
+    background: HighlightText;
+  }
+
+  .p11y-toolbar__button[aria-pressed="true"],
+  .p11y-toolbar__button[aria-checked="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: ButtonText;
+    box-shadow: none;
+    text-decoration: underline;
   }
 }

@@ -4,7 +4,7 @@ Production-ready, WCAG 2.2 AA/AAA tested accessible UI components and patterns b
 
 This library ships:
 
-- Headless React hooks (`useCombobox`, `useDialog`, `useDisclosure`, `useAccordion`, `useMenuButton`, `useTabs`, `useTooltip`, `usePopover`, `useToast`, `useDataTable`, and form helpers)
+- Headless React hooks (`useCombobox`, `useDialog`, `useDisclosure`, `useAccordion`, `useMenuButton`, `useTabs`, `useTooltip`, `usePopover`, `useToast`, `useDataTable`, `useSlider`, `useRangeSlider`, `useSwitch`, `useToolbar`, and form helpers)
 - Optional styled React components
 - Framework-agnostic HTML/CSS blueprints
 - A Vite showcase used by Playwright and axe-core
@@ -18,7 +18,7 @@ npm install @practa11y/accessible-components
 Peer dependencies: React 18 or later.
 
 ```tsx
-import { Combobox, Dialog, Accordion, MenuButton, Tabs, Tooltip, Popover, ToastRegion } from "@practa11y/accessible-components";
+import { Combobox, Dialog, Accordion, MenuButton, Tabs, Tooltip, Popover, ToastRegion, Slider, Switch, Toolbar } from "@practa11y/accessible-components";
 import "@practa11y/accessible-components/styles.css";
 ```
 
@@ -38,6 +38,9 @@ Each guide has the same four sections: anatomy and ARIA blueprint, React impleme
 | Toast / live announcements | [docs/components/toast.md](./docs/components/toast.md) | `useToast`, `useLiveAnnouncer` |
 | Sortable data table | [docs/components/data-table.md](./docs/components/data-table.md) | `useDataTable` |
 | Form patterns | [docs/components/forms.md](./docs/components/forms.md) | `useFormField`, `useErrorSummary`, `useRadioGroup`, `useCheckboxGroup` |
+| Slider | [docs/components/slider.md](./docs/components/slider.md) | `useSlider`, `useRangeSlider` |
+| Switch | [docs/components/switch.md](./docs/components/switch.md) | `useSwitch` |
+| Toolbar | [docs/components/toolbar.md](./docs/components/toolbar.md) | `useToolbar` |
 
 HTML blueprints live in [`blueprints/`](./blueprints/).
 
@@ -57,6 +60,9 @@ Automated checks use axe-core WCAG 2.2 A, AA, and AAA tags. Keyboard behaviour i
 | Toast | Close button, pause on hover/focus | Pre-mounted `role="status"` and `role="alert"` live regions |
 | Data table | Sort buttons, scrollable region | `<table>`, `<caption>`, `aria-sort`, polite sort announcement |
 | Forms | Submit focuses the summary; links jump to fields | `label`, `fieldset`/`legend`, `aria-describedby`, `aria-invalid` |
+| Slider | Arrows, Page Up/Down, Home, End; track click | `role="slider"`, `aria-valuenow`, `aria-valuetext`, named range thumbs |
+| Switch | Space, Enter | `role="switch"`, `aria-checked`, visible label |
+| Toolbar | Arrows, Home, End; single tab stop | `role="toolbar"`, roving `tabindex`, `aria-pressed`, radio group |
 
 Shared requirements: visible focus indicators, 44×44 CSS pixel targets, and `prefers-reduced-motion` support.
 

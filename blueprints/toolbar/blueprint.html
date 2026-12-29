@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toolbar blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Toolbar blueprint</h1>
+      <div role="toolbar" aria-label="Text formatting" aria-orientation="horizontal">
+        <button type="button" aria-pressed="false" tabindex="0">Bold</button>
+        <button type="button" aria-pressed="true" tabindex="-1">Italic</button>
+        <button type="button" aria-disabled="true" tabindex="-1">Underline</button>
+        <div role="radiogroup" aria-label="Alignment">
+          <button type="button" role="radio" aria-checked="true" tabindex="-1">Left</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1">Centre</button>
+        </div>
+        <button type="button" tabindex="-1">Clear formatting</button>
+      </div>
+    </main>
+  </body>
+</html>

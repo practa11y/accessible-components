@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slider blueprint | Practa11y</title>
+    <link rel="stylesheet" href="./blueprint.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Slider blueprint</h1>
+      <div class="slider">
+        <label id="volume-label" for="volume-thumb">Volume</label>
+        <div class="slider-track">
+          <div
+            id="volume-thumb"
+            role="slider"
+            tabindex="0"
+            aria-labelledby="volume-label"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="40"
+            aria-valuetext="40 percent"
+            aria-orientation="horizontal"
+          ></div>
+        </div>
+      </div>
+
+      <h2>Range slider</h2>
+      <div class="slider">
+        <span id="price-label">Price</span>
+        <div role="group" aria-labelledby="price-label">
+          <div class="slider-track">
+            <div
+              role="slider"
+              tabindex="0"
+              aria-label="Minimum price"
+              aria-valuemin="0"
+              aria-valuemax="80"
+              aria-valuenow="20"
+              aria-valuetext="£20"
+              aria-orientation="horizontal"
+            ></div>
+            <div
+              role="slider"
+              tabindex="0"
+              aria-label="Maximum price"
+              aria-valuemin="20"
+              aria-valuemax="100"
+              aria-valuenow="80"
+              aria-valuetext="£80"
+              aria-orientation="horizontal"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -137,6 +137,61 @@ test.describe("keyboard and focus flows", () => {
     );
   });
 
+  test("slider, range slider, and RTL slider support keyboard input", async ({ page }) => {
+    await page.goto("/");
+    const volume = page.getByRole("slider", { name: "Volume" });
+    await volume.focus();
+    await expect(volume).toHaveAttribute("aria-valuenow", "40");
+    await page.keyboard.press("ArrowRight");
+    await expect(volume).toHaveAttribute("aria-valuenow", "41");
+    await page.keyboard.press("PageUp");
+    await expect(volume).toHaveAttribute("aria-valuenow", "51");
+    await page.keyboard.press("Home");
+    await expect(volume).toHaveAttribute("aria-valuenow", "0");
+    await page.keyboard.press("End");
+    await expect(volume).toHaveAttribute("aria-valuenow", "100");
+
+    const minPrice = page.getByRole("slider", { name: "Minimum price" });
+    await minPrice.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(minPrice).toHaveAttribute("aria-valuenow", "21");
+    await page.keyboard.press("End");
+    await expect(minPrice).toHaveAttribute("aria-valuenow", "80");
+
+    const seek = page.getByRole("slider", { name: "Seek" });
+    await seek.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(seek).toHaveAttribute("aria-valuenow", "49");
+  });
+
+  test("switch toggles with Space and Enter", async ({ page }) => {
+    await page.goto("/");
+    const control = page.getByRole("switch", { name: "Email notifications" });
+    await control.focus();
+    await expect(control).toHaveAttribute("aria-checked", "false");
+    await page.keyboard.press("Space");
+    await expect(control).toHaveAttribute("aria-checked", "true");
+    await page.keyboard.press("Enter");
+    await expect(control).toHaveAttribute("aria-checked", "false");
+  });
+
+  test("toolbar supports arrows, Home, End, and a nested menu button", async ({ page }) => {
+    await page.goto("/");
+    const bold = page.getByRole("button", { name: "Bold" });
+    await bold.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("button", { name: "Italic" })).toBeFocused();
+    await page.keyboard.press("End");
+    await expect(page.getByRole("button", { name: "More formatting" })).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(bold).toBeFocused();
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("menuitem", { name: "Comment" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "More formatting" })).toBeFocused();
+  });
+
   test("error summary links move focus to the matching field", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Submit review request" }).click();

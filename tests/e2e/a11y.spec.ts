@@ -64,6 +64,15 @@ test.describe("axe-core WCAG 2.2 AA/AAA", () => {
     await page.getByRole("button", { name: "Show saved toast" }).click();
     await expect(page.getByRole("button", { name: "Dismiss Draft saved" })).toBeVisible();
     await expectNoAxeViolations(page);
+
+    await page.getByRole("slider", { name: "Volume" }).focus();
+    await expectNoAxeViolations(page);
+    await page.getByRole("switch", { name: "Email notifications" }).click();
+    await expectNoAxeViolations(page);
+    await page.getByRole("button", { name: "More formatting" }).click();
+    await expect(page.getByRole("menu")).toBeVisible();
+    await expectNoAxeViolations(page);
+    await page.keyboard.press("Escape");
   });
 
   test("form errors and open overlays have no violations at 320px reflow", async ({ page }) => {
