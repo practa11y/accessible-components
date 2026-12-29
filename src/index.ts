@@ -50,6 +50,17 @@ export { ErrorSummary, type ErrorSummaryProps, type ErrorSummaryItem } from "./c
 export { FormField, type FormFieldProps, type FormFieldControlProps } from "./components/FormField";
 export { RadioGroup, type RadioGroupProps, type RadioOption } from "./components/RadioGroup";
 export { CheckboxGroup, type CheckboxGroupProps, type CheckboxOption } from "./components/CheckboxGroup";
+export { Slider, type SliderProps } from "./components/Slider";
+export { RangeSlider, type RangeSliderProps } from "./components/RangeSlider";
+export { Switch, type SwitchProps } from "./components/Switch";
+export {
+  Toolbar,
+  type ToolbarProps,
+  type ToolbarButtonProps,
+  type ToolbarToggleProps,
+  type ToolbarRadioGroupProps,
+  type ToolbarRadioProps,
+} from "./components/Toolbar";
 
 export { useTooltip, type UseTooltipOptions, type UseTooltipResult } from "./hooks/useTooltip";
 export { usePopover, type UsePopoverOptions, type UsePopoverResult } from "./hooks/usePopover";
@@ -87,3 +98,25 @@ export {
   type UseCheckboxGroupOptions,
   type UseCheckboxGroupResult,
 } from "./hooks/useCheckboxGroup";
+export {
+  useSlider,
+  type UseSliderOptions,
+  type UseSliderResult,
+  type SliderOrientation,
+} from "./hooks/useSlider";
+export {
+  useRangeSlider,
+  type UseRangeSliderOptions,
+  type UseRangeSliderResult,
+  type RangeSliderOrientation,
+  type RangeSliderThumb,
+  type RangeSliderValue,
+} from "./hooks/useRangeSlider";
+export { useSwitch, type UseSwitchOptions, type UseSwitchResult } from "./hooks/useSwitch";
+export {
+  useToolbar,
+  getToolbarItems,
+  type UseToolbarOptions,
+  type UseToolbarResult,
+  type ToolbarOrientation,
+} from "./hooks/useToolbar";

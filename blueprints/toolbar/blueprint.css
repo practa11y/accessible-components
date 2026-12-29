@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: #0d1417;
+  background: #fcfaf8;
+}
+
+main {
+  padding: 1.5rem;
+}
+
+[role="toolbar"] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 2px solid #0d464f;
+  border-radius: 0.5rem;
+  background: #fcfaf8;
+}
+
+[role="toolbar"] button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 2px solid #0d464f;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #0d1417;
+  font: inherit;
+  font-weight: 700;
+}
+
+[role="toolbar"] button[aria-pressed="true"],
+[role="toolbar"] button[aria-checked="true"] {
+  background: #0d464f;
+  color: #fcfaf8;
+}
+
+[role="toolbar"] button[aria-disabled="true"] {
+  opacity: 0.6;
+}
+
+[role="toolbar"] button:focus-visible {
+  outline: 3px solid #0d464f;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  [role="toolbar"],
+  [role="toolbar"] button {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  [role="toolbar"] button[aria-pressed="true"],
+  [role="toolbar"] button[aria-checked="true"] {
+    background: Highlight;
+    color: HighlightText;
+    text-decoration: underline;
+  }
+
+  [role="toolbar"] button:focus-visible {
+    outline-color: Highlight;
+  }
+}

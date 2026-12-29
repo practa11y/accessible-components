@@ -11,9 +11,13 @@ import {
   MenuButton,
   Popover,
   RadioGroup,
+  RangeSlider,
   SkipLink,
+  Slider,
+  Switch,
   Tabs,
   ToastRegion,
+  Toolbar,
   Tooltip,
   useToast,
   type ErrorSummaryItem,
@@ -56,6 +60,9 @@ export function App() {
           <a href="#popover">Popover</a>
           <a href="#toast">Toast</a>
           <a href="#table">Data table</a>
+          <a href="#slider">Slider</a>
+          <a href="#switch">Switch</a>
+          <a href="#toolbar">Toolbar</a>
           <a href="#forms">Forms</a>
         </nav>
       </header>
@@ -69,6 +76,9 @@ export function App() {
         <PopoverSection />
         <ToastSection />
         <TableSection />
+        <SliderSection />
+        <SwitchSection />
+        <ToolbarSection />
         <FormSection />
       </main>
       <footer className="demo-footer">
@@ -351,6 +361,102 @@ function TableSection() {
           { id: "status", header: "Status", cell: (row) => row.status, sortValue: (row) => row.status },
         ]}
       />
+    </section>
+  );
+}
+
+function SliderSection() {
+  const [volume, setVolume] = useState(40);
+  const [price, setPrice] = useState<[number, number]>([20, 80]);
+  return (
+    <section className="demo-section" id="slider" aria-labelledby="slider-heading">
+      <h2 id="slider-heading">Slider</h2>
+      <SectionMeta
+        badges={["WCAG 2.2 AA", "2.1.1 Keyboard", "2.5.7 Dragging Movements", "2.5.8 Target Size"]}
+        keyboard="Focus a thumb, then use arrow keys, Page Up, Page Down, Home, and End. Click the track to move the value without dragging."
+      />
+      <Slider
+        label="Volume"
+        value={volume}
+        onValueChange={setVolume}
+        formatValueText={(value) => `${value} percent`}
+      />
+      <p>Current volume: {volume}</p>
+      <h3>Range slider</h3>
+      <RangeSlider
+        label="Price"
+        minLabel="Minimum price"
+        maxLabel="Maximum price"
+        value={price}
+        onValueChange={setPrice}
+        formatValueText={(value) => `£${value}`}
+      />
+      <p>
+        Price range: £{price[0]} to £{price[1]}
+      </p>
+      <h3>Vertical slider</h3>
+      <Slider label="Zoom" defaultValue={25} orientation="vertical" />
+      <h3>Right-to-left slider</h3>
+      <div dir="rtl">
+        <Slider label="Seek" defaultValue={50} />
+      </div>
+    </section>
+  );
+}
+
+function SwitchSection() {
+  const [notifications, setNotifications] = useState(false);
+  return (
+    <section className="demo-section" id="switch" aria-labelledby="switch-heading">
+      <h2 id="switch-heading">Switch</h2>
+      <SectionMeta
+        badges={["WCAG 2.2 AA", "1.4.1 Use of Color", "4.1.2 Name, Role, Value"]}
+        keyboard="Tab to the switch and press Space or Enter to toggle it."
+      />
+      <Switch
+        label="Email notifications"
+        checked={notifications}
+        onCheckedChange={setNotifications}
+        onLabel="On"
+        offLabel="Off"
+      />
+      <p>Email notifications are {notifications ? "on" : "off"}.</p>
+      <Switch label="Product updates" disabled defaultChecked={false} onLabel="On" offLabel="Off" />
+    </section>
+  );
+}
+
+function ToolbarSection() {
+  const [align, setAlign] = useState("left");
+  const [lastAction, setLastAction] = useState("");
+  return (
+    <section className="demo-section" id="toolbar" aria-labelledby="toolbar-heading">
+      <h2 id="toolbar-heading">Toolbar</h2>
+      <SectionMeta
+        badges={["WCAG 2.2 AA", "2.1.1 Keyboard", "2.4.3 Focus Order"]}
+        keyboard="Tab into the toolbar, then use arrow keys, Home, and End. Enter or Space activates the focused control."
+      />
+      <Toolbar aria-label="Text formatting">
+        <Toolbar.Toggle>Bold</Toolbar.Toggle>
+        <Toolbar.Toggle defaultPressed>Italic</Toolbar.Toggle>
+        <Toolbar.Button disabledFocusable>Underline</Toolbar.Button>
+        <Toolbar.RadioGroup label="Alignment" value={align} onValueChange={setAlign}>
+          <Toolbar.Radio value="left">Left align</Toolbar.Radio>
+          <Toolbar.Radio value="centre">Centre align</Toolbar.Radio>
+        </Toolbar.RadioGroup>
+        <Toolbar.Button onClick={() => setLastAction("Clear formatting")}>
+          Clear formatting
+        </Toolbar.Button>
+        <MenuButton
+          label="More formatting"
+          items={[
+            { id: "comment", label: "Comment", onSelect: () => setLastAction("Comment") },
+            { id: "link", label: "Insert link", onSelect: () => setLastAction("Insert link") },
+          ]}
+        />
+      </Toolbar>
+      <p>Alignment: {align}</p>
+      {lastAction ? <p>Last toolbar action: {lastAction}</p> : null}
     </section>
   );
 }

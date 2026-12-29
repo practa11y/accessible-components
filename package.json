@@ -1,6 +1,6 @@
 {
   "name": "@practa11y/accessible-components",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Production-ready, WCAG 2.2 AA/AAA tested accessible UI components and patterns by Practa11y.",
   "keywords": [
     "a11y",
