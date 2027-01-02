@@ -12,7 +12,7 @@
     "wcag",
     "wcag-2-2"
   ],
-  "homepage": "https://components.practa11y.com",
+  "homepage": "https://github.com/practa11y/accessible-components",
   "bugs": {
     "url": "https://github.com/practa11y/accessible-components/issues"
   },
@@ -49,6 +49,7 @@
   "scripts": {
     "dev": "vite --config demo/vite.config.ts",
     "build": "tsc -p tsconfig.build.json --noEmit && vite build && node scripts/copy-css.mjs",
+    "prepare": "npm run build",
     "build:demo": "vite build --config demo/vite.config.ts",
     "preview:demo": "vite preview --config demo/vite.config.ts --port 4173 --strictPort",
     "typecheck": "tsc --noEmit && tsc --noEmit -p demo/tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.e2e.json",
