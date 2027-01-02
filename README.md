@@ -11,11 +11,40 @@ This library ships:
 
 ## Installation
 
+`@practa11y/accessible-components` is not published on the public npm registry. Use one of the options below.
+
+Requires Node.js 22 or later. React components need React 18 or later.
+
+### Install from GitHub
+
 ```bash
-npm install @practa11y/accessible-components
+npm install github:practa11y/accessible-components
 ```
 
-Peer dependencies: React 18 or later.
+The GitHub install runs the package `prepare` script, which builds the library into `dist`.
+
+### Install from a local clone
+
+```bash
+git clone https://github.com/practa11y/accessible-components.git
+cd accessible-components
+npm ci
+npm run build
+```
+
+Then, in your application:
+
+```bash
+npm install /path/to/accessible-components
+```
+
+### Copy HTML blueprints
+
+Framework-agnostic markup and CSS live in [`blueprints/`](./blueprints/). Each pattern has `blueprint.html` and `blueprint.css`. Copy those files into your project; they do not require a React build.
+
+### Use the React package
+
+After installing from GitHub or a local clone:
 
 ```tsx
 import { Combobox, Dialog, Accordion, MenuButton, Tabs, Tooltip, Popover, ToastRegion, Slider, Switch, Toolbar } from "@practa11y/accessible-components";
@@ -70,6 +99,8 @@ See the [WCAG 2.2 checklist](https://github.com/practa11y/wcag-2.2-checklist).
 
 ## Showcase
 
+The interactive showcase lives in [`demo/`](./demo/). Run it locally; there is no public hosted demo.
+
 Requires Node.js 22 or later.
 
 ```bash
@@ -77,13 +108,15 @@ npm ci
 npm run dev
 ```
 
-Build the static showcase for Cloudflare Pages (`components.practa11y.com`):
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
+
+Build the static showcase:
 
 ```bash
 npm run build:demo
 ```
 
-Publish the `demo-dist` directory. The showcase is a single static site with no server runtime.
+The output is written to `demo-dist`. Preview that build with `npm run preview:demo`.
 
 ## Scripts
 
@@ -92,6 +125,7 @@ Publish the `demo-dist` directory. The showcase is a single static site with no 
 | `npm run typecheck` | Strict TypeScript checks |
 | `npm run build` | Emit ESM, CJS, types, and CSS |
 | `npm run build:demo` | Build the static showcase |
+| `npm run preview:demo` | Preview the built showcase locally |
 | `npm test` | Vitest, Testing Library, and axe-core unit tests |
 | `npm run test:e2e` | Playwright and axe-core tests against the demo |
 | `npm run test:all` | Typecheck, library build, showcase build, unit tests, and end-to-end tests |
@@ -107,6 +141,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and the [Code of Conduct](./CODE_OF_CON
 ## Contact
 
 - Website: [https://practa11y.com](https://practa11y.com)
-- Showcase: [https://components.practa11y.com](https://components.practa11y.com)
+- Showcase: run locally with `npm run dev` (see [Showcase](#showcase))
 - Email: [info@practa11y.co.uk](mailto:info@practa11y.co.uk)
 - Checklist: [https://github.com/practa11y/wcag-2.2-checklist](https://github.com/practa11y/wcag-2.2-checklist)
